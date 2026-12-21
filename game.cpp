@@ -6,8 +6,10 @@ private:
     string WordsBank[20] ={"BREAK","TIGER","SWEET","KNIFE","ALIVE","CHEAP","RIGHT","WRITE","PLACE","CLASS","CHEAT","HOUSE","SOUND","VIDEO","PULSE","VALUE","RIVER","CHECK","CANDY","SPORT"};
     string SecretWord ;
     int tries;
+   
 
 public:
+ int space[5] = {0,0,0,0,0};
 WordleGame(){
     tries =1;
     SecretWord = RandomWord();
@@ -37,6 +39,7 @@ bool checkAll(string userWord){
     for (int i = 0 ; i<5 ; i++){
         if (userWord[i]==tempsec[i]){
             check[i]='R'; //right guess
+            space[i]++;
             tempsec[i]='*';
         }
     }
@@ -66,7 +69,7 @@ bool checkAll(string userWord){
    cout << endl;
    cout << "The Word : " ;
    for (int i =0 ; i< 5 ; i++){
-    if(check[i]=='R'){
+    if(check[i]=='R' ||space[i]>0){
         cout << "  "<< SecretWord[i]<<"  ";
     }
     else {
